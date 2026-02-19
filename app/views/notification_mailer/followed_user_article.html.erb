@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta content="text/html; charset=UTF-8" http-equiv="Content-Type" />
+    <style>
+      body { font-family: sans-serif; line-height: 1.6; color: #334155; }
+      .container { max-width: 600px; margin: 0 auto; padding: 20px; }
+      a { color: #4f46e5; }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <p>Hi <%= @recipient.username %>,</p>
+      <p><strong><%= @article.user.username %></strong> (someone you follow) published a new article: <strong><%= @article.title %></strong>.</p>
+      <p><%= link_to "Read article", article_url(@article) %></p>
+    </div>
+  </body>
+</html>
