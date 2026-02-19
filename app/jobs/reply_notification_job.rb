@@ -9,7 +9,7 @@ class ReplyNotificationJob < ApplicationJob
 
     article = reply.article
     parent = reply.parent
-    commenter_ids = ([parent.user_id, article.user_id] + article.comments.where(parent_id: parent.id).pluck(:user_id)).uniq - [reply.user_id]
+    commenter_ids = ([ parent.user_id, article.user_id ] + article.comments.where(parent_id: parent.id).pluck(:user_id)).uniq - [ reply.user_id ]
 
     commenter_ids.each do |user_id|
       recipient = User.find_by(id: user_id)
@@ -20,7 +20,7 @@ class ReplyNotificationJob < ApplicationJob
 
       if setting.in_app_on_comment_reply
         notification = recipient.notifications.create!(
-          notification_type: 'comment_reply',
+          notification_type: "comment_reply",
           notifiable: reply,
           metadata: { reply_id: reply.id, comment_id: parent.id, article_id: article.id }
         )
@@ -41,15 +41,15 @@ class ReplyNotificationJob < ApplicationJob
 
   def broadcast_notification(user, notification)
     Turbo::StreamsChannel.broadcast_prepend_to(
-      [user, :notifications],
-      target: 'notifications_list',
-      partial: 'notifications/notification',
+      [ user, :notifications ],
+      target: "notifications_list",
+      partial: "notifications/notification",
       locals: { notification: notification }
     )
     Turbo::StreamsChannel.broadcast_replace_to(
-      [user, :notifications],
-      target: 'notifications_badge',
-      partial: 'notifications/badge',
+      [ user, :notifications ],
+      target: "notifications_badge",
+      partial: "notifications/badge",
       locals: { count: user.notifications.unread.count }
     )
   rescue StandardError => e

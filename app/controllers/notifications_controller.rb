@@ -2,7 +2,7 @@
 
 class NotificationsController < ApplicationController
   before_action :authenticate_user!
-  before_action :set_notification, only: [:update]
+  before_action :set_notification, only: [ :update ]
 
   def index
     @notifications = policy_scope(Notification).unread.recent.limit(50)

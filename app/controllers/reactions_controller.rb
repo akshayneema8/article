@@ -2,13 +2,13 @@
 
 class ReactionsController < ApplicationController
   before_action :authenticate_user!
-  before_action :set_reactable, only: [:create]
+  before_action :set_reactable, only: [ :create ]
 
   def create
-    @reaction = current_user.reactions.build(reactable: @reactable, reaction_type: params[:reaction_type] || 'like')
+    @reaction = current_user.reactions.build(reactable: @reactable, reaction_type: params[:reaction_type] || "like")
     authorize @reaction
     if @reaction.save
-      redirect_back fallback_location: root_path, notice: 'Reaction added.'
+      redirect_back fallback_location: root_path, notice: "Reaction added."
     else
       redirect_back fallback_location: root_path, alert: @reaction.errors.full_messages.to_sentence
     end
@@ -18,7 +18,7 @@ class ReactionsController < ApplicationController
     @reaction = current_user.reactions.find(params[:id])
     authorize @reaction
     @reaction.destroy
-    redirect_back fallback_location: root_path, notice: 'Reaction removed.'
+    redirect_back fallback_location: root_path, notice: "Reaction removed."
   end
 
   private

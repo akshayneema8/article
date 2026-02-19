@@ -16,7 +16,7 @@ class CommentNotificationJob < ApplicationJob
 
     if setting.in_app_on_article_comment
       notification = recipient.notifications.create!(
-        notification_type: 'article_comment',
+        notification_type: "article_comment",
         notifiable: comment,
         metadata: { comment_id: comment.id, article_id: article.id }
       )
@@ -31,15 +31,15 @@ class CommentNotificationJob < ApplicationJob
 
   def broadcast_notification(user, notification)
     Turbo::StreamsChannel.broadcast_prepend_to(
-      [user, :notifications],
-      target: 'notifications_list',
-      partial: 'notifications/notification',
+      [ user, :notifications ],
+      target: "notifications_list",
+      partial: "notifications/notification",
       locals: { notification: notification }
     )
     Turbo::StreamsChannel.broadcast_replace_to(
-      [user, :notifications],
-      target: 'notifications_badge',
-      partial: 'notifications/badge',
+      [ user, :notifications ],
+      target: "notifications_badge",
+      partial: "notifications/badge",
       locals: { count: user.notifications.unread.count }
     )
   rescue StandardError => e

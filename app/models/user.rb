@@ -6,12 +6,12 @@ class User < ApplicationRecord
   has_many :comments, dependent: :destroy
 
   has_many :active_follows,
-           class_name: 'Follow',
+           class_name: "Follow",
            foreign_key: :follower_id,
            dependent: :destroy
 
   has_many :passive_follows,
-           class_name: 'Follow',
+           class_name: "Follow",
            foreign_key: :followed_id,
            dependent: :destroy
 
@@ -33,4 +33,3 @@ class User < ApplicationRecord
     create_notification_setting! if notification_setting.blank?
   end
 end
-

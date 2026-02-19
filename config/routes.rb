@@ -1,7 +1,7 @@
 Rails.application.routes.draw do
   get "up" => "rails/health#show", as: :rails_health_check
 
-  devise_for :users, controllers: { registrations: 'registrations' }
+  devise_for :users, controllers: { registrations: "registrations" }
 
   root "articles#index"
 
@@ -16,4 +16,3 @@ Rails.application.routes.draw do
   resources :notifications, only: %i[index update]
   resource :notification_setting, only: %i[edit update], path: :notification_settings
 end
-

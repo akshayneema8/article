@@ -5,6 +5,5 @@ class Reaction < ApplicationRecord
   belongs_to :reactable, polymorphic: true
 
   validates :reaction_type, presence: true, inclusion: { in: REACTION_TYPES }
-  validates :user_id, uniqueness: { scope: %i[reactable_type reactable_id], message: 'can only react once per item' }
+  validates :user_id, uniqueness: { scope: %i[reactable_type reactable_id], message: "can only react once per item" }
 end
-

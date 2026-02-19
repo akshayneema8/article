@@ -22,7 +22,7 @@ class ArticlesController < ApplicationController
     authorize @article
     if @article.save
       FollowedUserArticleNotificationJob.perform_later(@article.id)
-      redirect_to @article, notice: 'Article was successfully created.'
+      redirect_to @article, notice: "Article was successfully created."
     else
       render :new, status: :unprocessable_entity
     end
@@ -35,7 +35,7 @@ class ArticlesController < ApplicationController
   def update
     authorize @article
     if @article.update(article_params)
-      redirect_to @article, notice: 'Article was successfully updated.'
+      redirect_to @article, notice: "Article was successfully updated."
     else
       render :edit, status: :unprocessable_entity
     end
@@ -44,7 +44,7 @@ class ArticlesController < ApplicationController
   def destroy
     authorize @article
     @article.destroy
-    redirect_to root_path, notice: 'Article was successfully deleted.'
+    redirect_to root_path, notice: "Article was successfully deleted."
   end
 
   private

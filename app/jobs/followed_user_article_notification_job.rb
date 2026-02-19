@@ -14,7 +14,7 @@ class FollowedUserArticleNotificationJob < ApplicationJob
 
       if setting.in_app_on_followed_article
         notification = recipient.notifications.create!(
-          notification_type: 'followed_user_article',
+          notification_type: "followed_user_article",
           notifiable: article,
           metadata: { article_id: article.id }
         )
@@ -28,15 +28,15 @@ class FollowedUserArticleNotificationJob < ApplicationJob
 
   def broadcast_notification(user, notification)
     Turbo::StreamsChannel.broadcast_prepend_to(
-      [user, :notifications],
-      target: 'notifications_list',
-      partial: 'notifications/notification',
+      [ user, :notifications ],
+      target: "notifications_list",
+      partial: "notifications/notification",
       locals: { notification: notification }
     )
     Turbo::StreamsChannel.broadcast_replace_to(
-      [user, :notifications],
-      target: 'notifications_badge',
-      partial: 'notifications/badge',
+      [ user, :notifications ],
+      target: "notifications_badge",
+      partial: "notifications/badge",
       locals: { count: user.notifications.unread.count }
     )
   rescue StandardError => e

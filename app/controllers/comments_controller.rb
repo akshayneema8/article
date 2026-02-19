@@ -15,7 +15,7 @@ class CommentsController < ApplicationController
       else
         ReplyNotificationJob.perform_later(@comment.id)
       end
-      redirect_to article_path(@article), notice: 'Comment added.'
+      redirect_to article_path(@article), notice: "Comment added."
     else
       redirect_to article_path(@article), alert: @comment.errors.full_messages.to_sentence
     end
@@ -24,7 +24,7 @@ class CommentsController < ApplicationController
   def update
     authorize @comment
     if @comment.update(comment_params)
-      redirect_to article_path(@article), notice: 'Comment updated.'
+      redirect_to article_path(@article), notice: "Comment updated."
     else
       redirect_to article_path(@article), alert: @comment.errors.full_messages.to_sentence
     end
@@ -33,7 +33,7 @@ class CommentsController < ApplicationController
   def destroy
     authorize @comment
     @comment.destroy
-    redirect_to article_path(@article), notice: 'Comment removed.'
+    redirect_to article_path(@article), notice: "Comment removed."
   end
 
   private

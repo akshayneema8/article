@@ -11,7 +11,7 @@ class NotificationSettingsController < ApplicationController
   def update
     authorize @notification_setting
     if @notification_setting.update(notification_setting_params)
-      redirect_to edit_notification_setting_path, notice: 'Notification settings updated.'
+      redirect_to edit_notification_setting_path, notice: "Notification settings updated."
     else
       render :edit, status: :unprocessable_entity
     end
