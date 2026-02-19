@@ -1,38 +1,36 @@
-<div class="min-h-screen bg-slate-50">
-  <nav class="bg-white border-b border-slate-200 px-4 py-3 flex items-center justify-between">
-    <%= link_to "Article", root_path, class: "font-semibold text-slate-800" %>
-    <%= link_to "Back", root_path, class: "text-indigo-600 hover:underline" %>
-  </nav>
-
-  <main class="max-w-2xl mx-auto px-4 py-8">
-    <h1 class="text-2xl font-semibold text-slate-800 mb-6">New article</h1>
-    <%= form_with model: @article, class: "space-y-4" do |f| %>
+<main class="max-w-2xl mx-auto px-4 sm:px-6 py-10">
+  <div class="mb-8">
+    <%= link_to "← Back to articles", root_path, class: "text-sm font-medium text-teal-600 hover:text-teal-700 transition-colors" %>
+  </div>
+  <div class="bg-white rounded-2xl border border-zinc-200/80 shadow-lg shadow-zinc-200/40 p-6 sm:p-8">
+    <h1 class="font-heading text-3xl font-normal text-zinc-900 mb-6">New article</h1>
+    <%= form_with model: @article, class: "space-y-5" do |f| %>
       <% if @article.errors.any? %>
-        <div class="rounded-lg bg-red-50 border border-red-200 p-3">
-          <ul class="text-sm text-red-700 list-disc list-inside">
+        <div class="rounded-xl bg-rose-50 border border-rose-200/80 p-4">
+          <ul class="text-sm text-rose-700 list-disc list-inside space-y-1">
             <% @article.errors.full_messages.each do |msg| %><li><%= msg %></li><% end %>
           </ul>
         </div>
       <% end %>
       <div>
-        <%= f.label :title, class: "block text-sm font-medium text-slate-700 mb-1" %>
-        <%= f.text_field :title, class: "w-full rounded-lg border border-slate-300 px-3 py-2", required: true %>
+        <%= f.label :title, class: "block text-sm font-medium text-zinc-700 mb-1.5" %>
+        <%= f.text_field :title, class: "w-full rounded-xl border border-zinc-300 px-4 py-2.5 text-zinc-800 placeholder-zinc-400 focus:ring-2 focus:ring-teal-500/40 focus:border-teal-500 transition-shadow", required: true, placeholder: "Article title" %>
       </div>
       <div>
-        <%= f.label :body, class: "block text-sm font-medium text-slate-700 mb-1" %>
-        <%= f.text_area :body, rows: 8, class: "w-full rounded-lg border border-slate-300 px-3 py-2", required: true %>
+        <%= f.label :body, class: "block text-sm font-medium text-zinc-700 mb-1.5" %>
+        <%= f.text_area :body, rows: 8, class: "w-full rounded-xl border border-zinc-300 px-4 py-2.5 text-zinc-800 placeholder-zinc-400 focus:ring-2 focus:ring-teal-500/40 focus:border-teal-500 transition-shadow", required: true, placeholder: "Write your article..." %>
       </div>
       <div>
-        <%= f.label :image, class: "block text-sm font-medium text-slate-700 mb-1" %>
-        <%= f.file_field :image, accept: "image/*", class: "w-full text-sm" %>
+        <%= f.label :image, class: "block text-sm font-medium text-zinc-700 mb-1.5" %>
+        <%= f.file_field :image, accept: "image/*", class: "w-full text-sm text-zinc-600 file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-sm file:font-medium file:bg-teal-50 file:text-teal-700 hover:file:bg-teal-100 file:transition-colors" %>
       </div>
       <div>
-        <%= f.label :video, "Video (optional)", class: "block text-sm font-medium text-slate-700 mb-1" %>
-        <%= f.file_field :video, accept: "video/*", class: "w-full text-sm" %>
+        <%= f.label :video, "Video (optional)", class: "block text-sm font-medium text-zinc-700 mb-1.5" %>
+        <%= f.file_field :video, accept: "video/*", class: "w-full text-sm text-zinc-600 file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-sm file:font-medium file:bg-zinc-100 file:text-zinc-700 hover:file:bg-zinc-200" %>
       </div>
-      <div>
-        <%= f.submit "Create article", class: "rounded-lg bg-indigo-600 text-white font-medium py-2 px-4 hover:bg-indigo-700" %>
+      <div class="pt-2">
+        <%= f.submit "Create article", class: "btn-primary inline-flex items-center px-5 py-2.5 text-sm font-medium text-white bg-gradient-to-r from-teal-500 to-teal-600 rounded-xl shadow-lg shadow-teal-500/25 hover:from-teal-600 hover:to-teal-700 focus:ring-2 focus:ring-offset-2 focus:ring-teal-500 cursor-pointer" %>
       </div>
     <% end %>
-  </main>
-</div>
+  </div>
+</main>

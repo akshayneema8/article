@@ -1,0 +1,10 @@
+<% if flash[:notice].present? %>
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 pt-4">
+    <p class="rounded-xl bg-teal-50 border border-teal-200/80 px-4 py-3 text-sm font-medium text-teal-800 shadow-sm"><%= flash[:notice] %></p>
+  </div>
+<% end %>
+<% if flash[:alert].present? %>
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 pt-4">
+    <p class="rounded-xl bg-rose-50 border border-rose-200/80 px-4 py-3 text-sm font-medium text-rose-800 shadow-sm"><%= flash[:alert] %></p>
+  </div>
+<% end %>

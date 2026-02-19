@@ -1,21 +1,20 @@
-<div class="min-h-screen bg-slate-50">
-  <nav class="bg-white border-b border-slate-200 px-4 py-3 flex items-center justify-between">
-    <%= link_to "Article", root_path, class: "font-semibold text-slate-800" %>
-    <%= link_to "Back", root_path, class: "text-indigo-600 hover:underline" %>
-  </nav>
-  <main class="max-w-2xl mx-auto px-4 py-8">
-    <h1 class="text-2xl font-semibold text-slate-800 mb-6">Notifications</h1>
-    <% if @notifications.any? %>
-      <ul id="notifications_list" class="space-y-3">
-        <% @notifications.each do |notification| %>
-          <li class="bg-white rounded-lg border border-slate-200 p-3 flex justify-between items-center">
-            <span class="text-slate-700"><%= notification.notification_type %> on <%= notification.notifiable_type %> </span>
-            <%= button_to "Mark read", notification_path(notification), method: :patch, class: "text-sm text-indigo-600 hover:underline" %>
-          </li>
-        <% end %>
-      </ul>
-    <% else %>
-      <p class="text-slate-600">No unread notifications.</p>
-    <% end %>
-  </main>
-</div>
+<main class="max-w-2xl mx-auto px-4 sm:px-6 py-10">
+  <div class="mb-8">
+    <%= link_to "← Back to articles", root_path, class: "text-sm font-medium text-teal-600 hover:text-teal-700 transition-colors" %>
+  </div>
+  <h1 class="font-heading text-3xl font-normal text-zinc-900 mb-6">Notifications</h1>
+  <% if @notifications.any? %>
+    <ul id="notifications_list" class="space-y-3">
+      <% @notifications.each do |notification| %>
+        <li class="bg-white rounded-2xl border border-zinc-200/80 p-4 shadow-lg shadow-zinc-200/40 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <span class="text-zinc-700"><%= notification.notification_type %> on <%= notification.notifiable_type %></span>
+          <%= button_to "Mark read", notification_path(notification), method: :patch, class: "text-sm font-medium text-teal-600 hover:text-teal-700 shrink-0 transition-colors" %>
+        </li>
+      <% end %>
+    </ul>
+  <% else %>
+    <div class="bg-white rounded-2xl border border-zinc-200/80 p-10 text-center shadow-lg shadow-zinc-200/40">
+      <p class="text-zinc-600">No unread notifications.</p>
+    </div>
+  <% end %>
+</main>

@@ -1,4 +1,4 @@
-<li class="bg-white rounded-lg border border-slate-200 p-3 flex justify-between items-center" id="<%= dom_id(notification) %>">
-  <span class="text-slate-700"><%= notification.notification_type %> · <%= notification.created_at.strftime("%b %d %H:%M") %></span>
-  <%= button_to "Mark read", notification_path(notification), method: :patch, class: "text-sm text-indigo-600 hover:underline" %>
+<li class="bg-white rounded-2xl border border-zinc-200/80 p-4 shadow-lg shadow-zinc-200/40 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3" id="<%= dom_id(notification) %>">
+  <span class="text-zinc-700"><%= notification.notification_type %> · <%= notification.created_at.strftime("%b %d %H:%M") %></span>
+  <%= button_to "Mark read", notification_path(notification), method: :patch, class: "text-sm font-medium text-teal-600 hover:text-teal-700 shrink-0 transition-colors" %>
 </li>
